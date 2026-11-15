@@ -1,5 +1,5 @@
 class APIFeatures {
-  constructior(query, queryString) {
+  constructor(query, queryString) {
     this.query = query;
     this.queryString = queryString;
   }
@@ -19,7 +19,7 @@ class APIFeatures {
   }
 
   sort() {
-    if (this.queryString) {
+    if (this.queryString.sort) {
       const sortBy = this.queryString.sort.split(',').join(' ');
       this.query = this.query.sort(sortBy);
       //sort('price ratingsAverage')
@@ -30,9 +30,9 @@ class APIFeatures {
   }
 
   limitFields() {
-    if (this.queryString.feilds) {
-      const feilds = this.queryString.feilds.split(',').join(' ');
-      this.query = this.query.select(feilds);
+    if (this.queryString.fields) {
+      const fields = this.queryString.fields.split(',').join(' ');
+      this.query = this.query.select(fields);
     } else {
       this.query = this.query.select('-__v');
     }
