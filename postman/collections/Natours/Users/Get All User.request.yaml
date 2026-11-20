@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{URL}}/api/v1/users/signup"
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\":\"noah\",\r
+
+    \    \"email\": \"clarknoah@live.com\",\r
+
+    \    \"password\": \"PW12345678\",\r
+
+    \    \"passwordConfirm\": \"PW12345678\"\r
+
+    }"
+order: 1000

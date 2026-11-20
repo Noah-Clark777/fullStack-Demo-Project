@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{URL}}/api/v1/tours/1"
+method: PATCH
+order: 4000

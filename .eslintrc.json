@@ -3,7 +3,7 @@
   "plugins": ["prettier"],
   "ignorePatterns": ["public/**"],
   "rules": {
-    "prettier/prettier": "error",
+    "prettier/prettier": "off",
     "spaced-comment": "off",
     "no-console": "warn",
     "consistent-return": "off",

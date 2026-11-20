@@ -90,9 +90,8 @@ toursSchema.virtual('durationWeeks').get(function () {
   return this.duration / 7;
 });
 // Document MiddleWare: runs befor .save() and .create()
-toursSchema.pre('save', function (next) {
+toursSchema.pre('save', function () {
   this.slug = slugify(this.name, { lower: true });
-  next();
 });
 
 // toursSchema.pre('save', function (next) {
@@ -106,9 +105,8 @@ toursSchema.pre('save', function (next) {
 // });
 
 //QUERY MIDDLEWARE
-toursSchema.pre(/^find/, function (next) {
+toursSchema.pre(/^find/, function () {
   this.find({ secretTour: { $ne: true } });
-  next();
 });
 
 // toursSchema.pre(/^find/, function (docs, next) {
@@ -116,9 +114,8 @@ toursSchema.pre(/^find/, function (next) {
 // });
 
 //AGGREGATION MIDDLEWARE
-toursSchema.pre('aggregate', function (next) {
-  this.pipeline().unshift({ $match: { secretTOur: { $ne: true } } });
-  next();
+toursSchema.pre('aggregate', function () {
+  this.pipeline().unshift({ $match: { secretTour: { $ne: true } } });
 });
 
 const Tour = mongoose.model('Tour', toursSchema);

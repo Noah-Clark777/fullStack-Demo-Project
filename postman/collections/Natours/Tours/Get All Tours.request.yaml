@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{URL}}{/api/v1/users/signup"
+method: GET
+order: 1000

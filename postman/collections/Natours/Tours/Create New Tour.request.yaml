@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{URL}}{/api/v1/tours"
+method: POST
+order: 3000
