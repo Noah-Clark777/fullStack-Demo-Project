@@ -4,6 +4,7 @@
   "ignorePatterns": ["public/**"],
   "rules": {
     "prettier/prettier": "off",
+    "import/no-extraneous-dependencies": ["error", { "packageDir": "." }],
     "spaced-comment": "off",
     "no-console": "warn",
     "consistent-return": "off",

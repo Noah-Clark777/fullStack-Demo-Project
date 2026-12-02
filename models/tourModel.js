@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const slugify = require('slugify');
 const validator = require('validator');
-
+// const User = require('./userModel')
 const toursSchema = new mongoose.Schema(
   {
     name: {
@@ -11,7 +11,10 @@ const toursSchema = new mongoose.Schema(
       trim: true,
       maxlength: [40, 'A tour name must have less or equal then 40 characters'],
       minlength: [10, 'A tour name must have more or equal then 10 characters'],
-      validate: [validator.isAlpha, 'Tour name must only contain characters'],
+      validate: {
+        validator: (val) => validator.matches(val, /^[a-zA-Z\s]+$/),
+        message: 'Tour name must only contain characters',
+      },
     },
     slug: String,
     duration: {
@@ -79,6 +82,34 @@ const toursSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    startLocation:{
+      // geoJSON
+      type:{
+        type: String,
+        default: 'Point',
+        enum: ['Point']
+      },
+      coordinates:[Number],
+      address: String,
+      description: String
+    },
+    locations: [{
+      type: {
+        type: String,
+        default: 'Point',
+        enum: ['Point']
+
+        },
+        coordinates: [Number],
+        address: String, 
+        description: String,
+        day: Number
+    }],
+    guides: [
+     { type: mongoose.Schema.ObjectId,
+      ref: 'User'
+     }
+    ]
   },
   {
     toJSON: { virtuals: true },
@@ -89,10 +120,22 @@ const toursSchema = new mongoose.Schema(
 toursSchema.virtual('durationWeeks').get(function () {
   return this.duration / 7;
 });
+
+//virtual populate
+toursSchema.virtual('reviews', {
+  ref: 'Review',
+  foreignField:'tour',
+  localField: '_id'
+})
 // Document MiddleWare: runs befor .save() and .create()
 toursSchema.pre('save', function () {
   this.slug = slugify(this.name, { lower: true });
 });
+
+// toursSchema.pre('save', async function(){
+//   const guidesPromises = this.guides.map( async id=>User.findById(id))
+//  this .guides = await Promise.all(guidesPromises)
+// })
 
 // toursSchema.pre('save', function (next) {
 //   console.log('will save document...');
@@ -105,18 +148,28 @@ toursSchema.pre('save', function () {
 // });
 
 //QUERY MIDDLEWARE
+
 toursSchema.pre(/^find/, function () {
   this.find({ secretTour: { $ne: true } });
+  this.start = Date.now()
 });
 
-// toursSchema.pre(/^find/, function (docs, next) {
-//   next();
-// });
+
+toursSchema.pre(/^find/, function(){
+  this.populate({
+    path: 'guides',
+    select:' -__v -passwordChangedAt'
+})
+})
 
 //AGGREGATION MIDDLEWARE
 toursSchema.pre('aggregate', function () {
   this.pipeline().unshift({ $match: { secretTour: { $ne: true } } });
 });
+
+// toursSchema.pre(/^find/, function (docs, next) {
+//   next();
+// });
 
 const Tour = mongoose.model('Tour', toursSchema);
 
