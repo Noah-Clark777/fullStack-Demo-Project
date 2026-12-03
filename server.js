@@ -32,6 +32,3 @@ process.on('unhandledRejection',err =>{
   })
 })
 
-
-// git test 
-let test = 'test'
