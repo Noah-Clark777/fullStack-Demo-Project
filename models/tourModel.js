@@ -38,6 +38,7 @@ const toursSchema = new mongoose.Schema(
       default: 4.5,
       min: [1, 'Rating must be above 1,0'],
       max: [5, 'Rating bust be below 5.0'],
+      set: val => Math.round(val * 10)/10
     },
     ratingsQuantity: {
       type: Number,
@@ -117,6 +118,10 @@ const toursSchema = new mongoose.Schema(
   },
 );
 
+toursSchema.index({price: 1 , ratingsAverage: -1})
+toursSchema.index({slug: 1})
+toursSchema.index({startLocation: '2dsphere'})
+
 toursSchema.virtual('durationWeeks').get(function () {
   return this.duration / 7;
 });
@@ -127,7 +132,7 @@ toursSchema.virtual('reviews', {
   foreignField:'tour',
   localField: '_id'
 })
-// Document MiddleWare: runs befor .save() and .create()
+// Document MiddleWare: runs before .save() and .create()
 toursSchema.pre('save', function () {
   this.slug = slugify(this.name, { lower: true });
 });
@@ -163,9 +168,9 @@ toursSchema.pre(/^find/, function(){
 })
 
 //AGGREGATION MIDDLEWARE
-toursSchema.pre('aggregate', function () {
-  this.pipeline().unshift({ $match: { secretTour: { $ne: true } } });
-});
+// toursSchema.pre('aggregate', function () {
+//   this.pipeline().unshift({ $match: { secretTour: { $ne: true } } });
+// });
 
 // toursSchema.pre(/^find/, function (docs, next) {
 //   next();

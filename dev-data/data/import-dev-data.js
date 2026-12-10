@@ -6,7 +6,7 @@ const Tour = require('../../models/tourModel');
 const User = require('../../models/userModel');
 const Review = require('../../models/reviewModel');
 
-// TODO: remember t odelete data from the database before importing new data to avoid duplicates. Use the deleteData function before importData if needed. node. ./dev-data/data/import-dev-data.js --delete && node ./dev-data/data/import-dev-data.js --import
+
 
 const DB = process.env.DATABASE.replace(
   `<PASSWORD>`,
